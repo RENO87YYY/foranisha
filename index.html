@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Your space">
+<title>Your space</title>
+<style>
+:root{color-scheme:dark;--teks:#ece3cf;--redup:#a8acc0;--emas:#d9bb86;--kartu:#111b30dd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--teks);font:16px/1.5 Georgia,serif;background:linear-gradient(#1b2747,#0a1020) fixed #0a1020}
+#latar{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.75;z-index:-1}
+#latar svg{display:block;width:100%;height:100vh}#latar svg+svg .bulan{display:none}
+body{position:relative}
+dialog{text-align:center}dialog .baris{justify-content:center}
+main{max-width:520px;margin:auto;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px)}
+h1{font-weight:400;margin:0;font-size:1.6rem}
+button,.btn{font:inherit;color:var(--teks);background:var(--kartu);border:1px solid #d9bb8666;border-radius:24px;padding:10px 16px;cursor:pointer;text-decoration:none}
+.utama{background:var(--emas);color:#2b1a04;width:100%}
+.atas{display:flex;justify-content:space-between;align-items:center}
+.mood{display:flex;justify-content:space-between;margin:12px 0}
+.mood button{width:56px;height:68px;padding:0;border:0;background:none;font-size:.75rem}
+.mood i{display:block;width:44px;height:44px;margin:auto;border-radius:47% 53% 42% 58%;background:var(--w)}
+.mood [aria-pressed=true] i{outline:3px solid var(--teks);outline-offset:2px}
+textarea,input[type=password]{width:100%;font:inherit;color:var(--teks);background:var(--kartu);border:1px solid #d9bb8644;border-radius:14px;padding:12px}
+textarea{min-height:120px;resize:vertical}
+.baris{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.entri{background:var(--kartu);border-radius:14px;padding:12px;margin:12px 0;border-left:5px solid var(--w)}
+.entri p{white-space:pre-wrap;overflow-wrap:anywhere}
+.entri small{color:var(--redup)}
+dialog{max-width:min(90vw,420px);background:#16213a;color:var(--teks);border:1px solid var(--emas);border-radius:18px;white-space:pre-wrap}
+dialog::backdrop{background:#050914cc}
+[hidden]{display:none!important}
+.taman{display:flex;align-items:center;gap:16px;background:var(--kartu);border-radius:18px;padding:8px 16px;margin-top:12px}
+.taman b{display:block;font-size:2.6rem;font-weight:400;color:var(--emas)}
+.taman span,.taman small{display:block}.taman small{color:var(--redup)}
+#tanaman{filter:drop-shadow(0 0 6px #f2e7c288)}
+.bulan{filter:drop-shadow(0 0 8px #fff3c4) drop-shadow(0 0 24px #ffe08a)}
+.kelip{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #9dbdff);animation:kelip 4s ease-in-out infinite}
+@keyframes kelip{50%{opacity:.45}}
+.pemutar{display:flex;align-items:center;gap:14px;background:var(--kartu);border:1px solid #d9bb8655;border-radius:18px;padding:12px;margin-top:16px}
+.pemutar span{flex:1}
+.piring{width:54px;height:54px;border-radius:50%;background:repeating-radial-gradient(#0a1020 0 3px,#33405f 4px 5px);border:2px solid var(--emas);position:relative;animation:putar 5s linear infinite paused}
+.piring::after{content:"";position:absolute;top:6px;left:23px;width:5px;height:5px;border-radius:50%;background:var(--emas)}
+.main .piring{animation-play-state:running;box-shadow:0 0 18px #d9bb86aa}
+@keyframes putar{to{transform:rotate(360deg)}}
+#spotify{position:absolute;left:-9999px;width:300px}
+@media (prefers-reduced-motion:reduce){.kelip,.piring{animation:none}}
+.ikon{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+</style></head><body>
+<div id="latar"><svg id="langit" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<g stroke="#ece3cf" stroke-width=".6" fill="none" opacity=".4">
+<path d="M40 110L70 95L95 120L75 140L40 110M95 120L130 105L150 130L125 150L95 120M70 95L85 65"/>
+<path d="M270 620L285 670L275 720L260 750M330 610L335 665L345 715L365 745M270 620L330 610M285 670L335 665"/>
+</g>
+<g fill="#fff6d5"><path class="bulan" d="M350 90a28 28 0 1 0 22 44 23 23 0 0 1-22-44"/>
+<path class="kelip" style="animation-delay:-0.0s" d="M40 105Q40 110 45 110Q40 110 40 115Q40 110 35 110Q40 110 40 105Z"/><path class="kelip" style="animation-delay:-0.6s" d="M70 90Q70 95 75 95Q70 95 70 100Q70 95 65 95Q70 95 70 90Z"/><path class="kelip" style="animation-delay:-1.2s" d="M95 115Q95 120 100 120Q95 120 95 125Q95 120 90 120Q95 120 95 115Z"/><path class="kelip" style="animation-delay:-1.8s" d="M75 135Q75 140 80 140Q75 140 75 145Q75 140 70 140Q75 140 75 135Z"/><path class="kelip" style="animation-delay:-2.4s" d="M130 100Q130 105 135 105Q130 105 130 110Q130 105 125 105Q130 105 130 100Z"/><path class="kelip" style="animation-delay:-3.0s" d="M150 125Q150 130 155 130Q150 130 150 135Q150 130 145 130Q150 130 150 125Z"/><path class="kelip" style="animation-delay:-3.6s" d="M125 145Q125 150 130 150Q125 150 125 155Q125 150 120 150Q125 150 125 145Z"/><path class="kelip" style="animation-delay:-0.0s" d="M85 60Q85 65 90 65Q85 65 85 70Q85 65 80 65Q85 65 85 60Z"/><path class="kelip" style="animation-delay:-0.6s" d="M270 615Q270 620 275 620Q270 620 270 625Q270 620 265 620Q270 620 270 615Z"/><path class="kelip" style="animation-delay:-1.2s" d="M285 665Q285 670 290 670Q285 670 285 675Q285 670 280 670Q285 670 285 665Z"/><path class="kelip" style="animation-delay:-1.8s" d="M275 715Q275 720 280 720Q275 720 275 725Q275 720 270 720Q275 720 275 715Z"/><path class="kelip" style="animation-delay:-2.4s" d="M260 745Q260 750 265 750Q260 750 260 755Q260 750 255 750Q260 750 260 745Z"/><path class="kelip" style="animation-delay:-3.0s" d="M330 605Q330 610 335 610Q330 610 330 615Q330 610 325 610Q330 610 330 605Z"/><path class="kelip" style="animation-delay:-3.6s" d="M335 660Q335 665 340 665Q335 665 335 670Q335 665 330 665Q335 665 335 660Z"/><path class="kelip" style="animation-delay:-0.0s" d="M345 710Q345 715 350 715Q345 715 345 720Q345 715 340 715Q345 715 345 710Z"/><path class="kelip" style="animation-delay:-0.6s" d="M365 740Q365 745 370 745Q365 745 365 750Q365 745 360 745Q365 745 365 740Z"/><path class="kelip" style="animation-delay:-1.2s" d="M200 31Q200 40 209 40Q200 40 200 49Q200 40 191 40Q200 40 200 31Z"/><path class="kelip" style="animation-delay:-1.8s" d="M240 254Q240 260 246 260Q240 260 240 266Q240 260 234 260Q240 260 240 254Z"/><path class="kelip" style="animation-delay:-2.4s" d="M30 333Q30 340 37 340Q30 340 30 347Q30 340 23 340Q30 340 30 333Z"/><path class="kelip" style="animation-delay:-3.0s" d="M370 412Q370 420 378 420Q370 420 370 428Q370 420 362 420Q370 420 370 412Z"/><path class="kelip" style="animation-delay:-3.6s" d="M60 551Q60 560 69 560Q60 560 60 569Q60 560 51 560Q60 560 60 551Z"/><path class="kelip" style="animation-delay:-0.0s" d="M190 774Q190 780 196 780Q190 780 190 786Q190 780 184 780Q190 780 190 774Z"/><path class="kelip" style="animation-delay:-0.6s" d="M150 25Q150 30 155 30Q150 30 150 35Q150 30 145 30Q150 30 150 25Z"/><path class="kelip" style="animation-delay:-1.2s" d="M290 39Q290 45 296 45Q290 45 290 51Q290 45 284 45Q290 45 290 39Z"/><path class="kelip" style="animation-delay:-1.8s" d="M25 215Q25 220 30 220Q25 220 25 225Q25 220 20 220Q25 220 25 215Z"/><path class="kelip" style="animation-delay:-2.4s" d="M375 184Q375 190 381 190Q375 190 375 196Q375 190 369 190Q375 190 375 184Z"/><path class="kelip" style="animation-delay:-3.0s" d="M185 186Q185 190 189 190Q185 190 185 194Q185 190 181 190Q185 190 185 186Z"/><path class="kelip" style="animation-delay:-3.6s" d="M330 295Q330 300 335 300Q330 300 330 305Q330 300 325 300Q330 300 330 295Z"/><path class="kelip" style="animation-delay:-0.0s" d="M120 366Q120 370 124 370Q120 370 120 374Q120 370 116 370Q120 370 120 366Z"/><path class="kelip" style="animation-delay:-0.6s" d="M20 465Q20 470 25 470Q20 470 20 475Q20 470 15 470Q20 470 20 465Z"/><path class="kelip" style="animation-delay:-1.2s" d="M300 494Q300 500 306 500Q300 500 300 506Q300 500 294 500Q300 500 300 494Z"/><path class="kelip" style="animation-delay:-1.8s" d="M380 556Q380 560 384 560Q380 560 380 564Q380 560 376 560Q380 560 380 556Z"/><path class="kelip" style="animation-delay:-2.4s" d="M140 635Q140 640 145 640Q140 640 140 645Q140 640 135 640Q140 640 140 635Z"/><path class="kelip" style="animation-delay:-3.0s" d="M40 694Q40 700 46 700Q40 700 40 706Q40 700 34 700Q40 700 40 694Z"/><path class="kelip" style="animation-delay:-3.6s" d="M210 686Q210 690 214 690Q210 690 210 694Q210 690 206 690Q210 690 210 686Z"/><path class="kelip" style="animation-delay:-0.0s" d="M120 753Q120 760 127 760Q120 760 120 767Q120 760 113 760Q120 760 120 753Z"/><path class="kelip" style="animation-delay:-0.6s" d="M310 780Q310 785 315 785Q310 785 310 790Q310 785 305 785Q310 785 310 780Z"/><path class="kelip" style="animation-delay:-1.2s" d="M230 116Q230 120 234 120Q230 120 230 124Q230 120 226 120Q230 120 230 116Z"/></g>
+</svg></div>
+<main>
+<section id="utama">
+  <h1>Your space</h1>
+  <div class="taman"><svg id="tanaman" width="130" height="150" viewBox="0 0 90 104" fill="none" stroke="#e8d9a8" stroke-width="1.5" role="img" aria-label="Flower"></svg>
+  <div><b id="angka">0</b><span>days you showed up</span><small id="hari"></small></div></div>
+  <p>How are you feeling today, bebeh?</p>
+  <div class="mood" id="mood"></div>
+  <textarea id="tulis" placeholder="Write as little or as much as you like"></textarea>
+  <label class="baris"><input type="checkbox" id="bagi"> Share</label>
+  <button class="utama" id="simpan">Save</button>
+  <div class="baris"><button id="keCatatan">My journal</button><button id="napas">Breathe</button></div>
+</section>
+<section id="catatan" hidden>
+  <button id="kembali" class="ikon" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 4l-8 8 8 8 2-2-6-6 6-6z"/></svg></button>
+  <h1>My journal</h1>
+  <div class="baris"><button id="kirim">Share last 7 days</button><button id="cadang">Back up</button><label class="btn">Restore<input type="file" id="pulih" accept=".json,application/json" hidden></label><button id="kunci">Set PIN</button></div>
+  <div id="daftar"></div>
+</section>
+<div class="pemutar" id="lagu"><div class="piring"></div><span><span id="judul"></span><br><small id="ket"></small></span><button id="putar" class="ikon" aria-label="Play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button></div>
+<div id="spotify"><div id="wadah"></div></div>
+</main>
+<dialog id="kotak"><p id="isi"></p><div class="baris" id="aksi"></div></dialog>
+<script src="pengaturan.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const WARNA=['#5e6f8c','#7a6f8c','#b08d78','#d9bb86','#f2e7c2'],NAMA=['heavy','sad','okay','good','great'];
+const baca=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const tulisData=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){kotak('Could not save. Copy your text first, then check your storage or turn off private mode.');return false}};
+const DAFTAR=typeof SURAT!=='undefined'&&SURAT.length?SURAT:['Thank you for writing today, bebeh. I’m always proud of you.'];
+const LAGU=typeof LINK_LAGU!=='undefined'?LINK_LAGU:'';
+const surat=()=>kotak('A letter for you, bebeh\n\n'+DAFTAR[Math.floor(Math.random()*DAFTAR.length)]);
+$('judul').textContent=typeof JUDUL_LAGU!=='undefined'?JUDUL_LAGU:'keepyousafe';
+$('ket').textContent=typeof PENYANYI!=='undefined'?PENYANYI:'Yahya';
+const NOMOR_WA='6283848104646';
+const keWA=t=>window.open('https://wa.me/'+NOMOR_WA+'?text='+encodeURIComponent(t),'_blank');
+let data=baca('entri',[]),mood=null,timer;
+const tgl=t=>new Date(t).toDateString();
+function kotak(teks,tombol=[]){
+  clearInterval(timer);$('isi').textContent=teks;$('aksi').replaceChildren();
+  [...tombol,['Close']].forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{$('kotak').close();f&&f()};$('aksi').append(b)});
+  if(!$('kotak').open)$('kotak').showModal();
+}
+$('kotak').onclose=()=>clearInterval(timer);
+const bantuan=()=>kotak('Bebeh, you don’t have to go through this alone.\nCall 119, then press 8. If you are in danger right now, go to the nearest emergency room (IGD) and ask someone to stay with you.\n\nKamu nggak sendirian. Telepon 119 lalu tekan 8.',[['Call 119',()=>location.href='tel:119']]);
+function segar(){
+  const hari=new Set(data.map(e=>tgl(e.t))),n=hari.size;
+  $('angka').textContent=n;
+  $('hari').textContent=hari.has(tgl(Date.now()))?'Your flower grew today':n?'So glad you’re back, bebeh':'Your flower is waiting for your first story';
+  const y=62-Math.min(n,20)*2,r=4+Math.min(n,14)*.7,k=n?Math.min(4+Math.floor(n/3),8):0;
+  let s=`<path d="M22 100h46M45 100Q41 ${(100+y)/2} 45 ${y}"/><path d="M45 88q-20 0 -22 -13q18 -1 22 13M45 80q20 0 22 -13q-18 -1 -22 13"/>`;
+  for(let i=0;i<k;i++)s+=`<ellipse cx="45" cy="${y-r}" rx="${r/2}" ry="${r}" fill="#d9bb8655" transform="rotate(${i*360/k} 45 ${y})"/>`;
+  $('tanaman').innerHTML=s+`<circle cx="45" cy="${y}" r="${n?4:6}" fill="#f2e7c2"/>`;
+}
+NAMA.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML=`<i style="--w:${WARNA[i]}"></i>${n}`;b.setAttribute('aria-pressed',false);
+  b.onclick=()=>{mood=mood===i?null:i;[...$('mood').children].forEach((x,j)=>x.setAttribute('aria-pressed',j===mood))};$('mood').append(b)});
+$('tulis').value=baca('draf','');
+$('tulis').oninput=()=>tulisData('draf',$('tulis').value);
+const simpan=bagikan=>{
+  const teks=$('tulis').value.trim();
+  if(!teks&&mood===null)return kotak('Pick a mood or write something first.');
+  const baru=[{t:Date.now(),mood,teks,bagi:bagikan},...data];
+  if(!tulisData('entri',baru))return;
+  data=baru;const berat=mood===0,dibagi=bagikan;
+  const pesan=`${NAMA[mood]?'Mood: '+NAMA[mood]+'\n':''}${teks}`;
+  tulisData('draf','');$('tulis').value='';$('bagi').checked=false;mood=null;[...$('mood').children].forEach(x=>x.setAttribute('aria-pressed',false));segar();
+  if(berat){bantuan();if(dibagi){const b=document.createElement('button');b.textContent='Send via WhatsApp';b.onclick=()=>keWA(pesan);$('aksi').prepend(b)}}
+  else{surat();if(dibagi)keWA(pesan)}
+};
+$('simpan').onclick=()=>{
+  if($('bagi').checked&&($('tulis').value.trim()||mood!==null))kotak('Do you really want to share this, bebeh?',[['Share',()=>simpan(true)],['Keep private',()=>simpan(false)]]);
+  else simpan(false);
+};
+function daftar(){
+  $('daftar').replaceChildren(...(data.length?data.map((e,i)=>{
+    const d=document.createElement('div');d.className='entri';d.style.setProperty('--w',WARNA[e.mood]||'#666');
+    d.innerHTML='<small></small><p></p><div class="baris"></div>';
+    d.children[0].textContent=`${new Date(e.t).toLocaleString('en-GB',{dateStyle:'full',timeStyle:'short'})}, ${NAMA[e.mood]||'no mood'}, ${e.bagi?'↗ shared':'🔒 private'}`;
+    d.children[1].textContent=e.teks;
+    const tombol=(n,f)=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;d.children[2].append(b)};
+    const ganti=()=>{tulisData('entri',data);daftar();segar()};
+    tombol('Edit',()=>{const a=document.createElement('textarea');a.value=e.teks;d.children[1].replaceWith(a);d.children[2].replaceChildren();tombol('Save changes',()=>{e.teks=a.value.trim();ganti()});tombol('Cancel',daftar)});
+    if(!e.bagi)tombol('Share',()=>kotak('Do you really want to share this, bebeh?',[['Share via WhatsApp',()=>{e.bagi=true;ganti();keWA((NAMA[e.mood]?'Mood: '+NAMA[e.mood]+'\n':'')+e.teks)}]]));
+    tombol('Delete',()=>kotak('Delete this entry? It can’t be undone.',[['Delete',()=>{data.splice(i,1);ganti()}]]));
+    return d}):[Object.assign(document.createElement('p'),{textContent:'No entries yet. Write your first one on the home page.'})]));
+}
+const halaman=buka=>{$('utama').hidden=buka;$('catatan').hidden=!buka;if(buka)daftar();scrollTo(0,0)};
+function pin(judul,lanjut){
+  kotak(judul,[['OK',()=>lanjut(a.value)]]);
+  const a=Object.assign(document.createElement('input'),{type:'password',inputMode:'numeric'});$('isi').append(a);
+}
+$('keCatatan').onclick=()=>{const p=baca('pin','');p?pin('Enter your PIN',v=>v===p?halaman(true):kotak('Wrong PIN. Try again.')):halaman(true)};
+$('kembali').onclick=()=>halaman(false);
+$('kunci').onclick=()=>pin('New PIN (leave empty to turn it off). Remember it, it can’t be reset.',v=>tulisData('pin',v)&&kotak(v?'PIN is on.':'PIN is off.'));
+$('kirim').onclick=()=>{
+  const batas=Date.now()-7*864e5,isi=data.filter(e=>e.bagi&&e.t>batas);
+  if(!isi.length)return kotak('No shared entries in the last 7 days.');
+  const teks=`I have shown up for ${new Set(data.map(e=>tgl(e.t))).size} days.\n\n`+isi.map(e=>`${new Date(e.t).toLocaleDateString('en-GB')} (${NAMA[e.mood]||'no mood'})\n${e.teks}`).join('\n\n');
+  kotak(teks,[['Send',()=>{keWA(teks);setTimeout(surat,0)}]]);
+};
+$('cadang').onclick=()=>{
+  const f=new File([JSON.stringify(data)],'cadangan-ruang-kamu.json',{type:'application/json'});
+  if(/iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();
+};
+$('pulih').onchange=async ev=>{
+  try{
+    const baru=JSON.parse(await ev.target.files[0].text());
+    if(!Array.isArray(baru)||!baru.every(e=>e&&Number.isFinite(e.t)&&typeof e.teks==='string'))throw 0;
+    kotak(`Add ${baru.length} entries from your backup?`,[['Add',()=>{const ada=new Set(data.map(e=>e.t));data=[...data,...baru.filter(e=>!ada.has(e.t))].sort((a,b)=>b.t-a.t);tulisData('entri',data);daftar();segar()}]]);
+  }catch(e){kotak('This file is not a readable backup.')}
+  ev.target.value='';
+};
+$('napas').onclick=()=>{let s=0;kotak('');const langkah=()=>{$('isi').textContent=s>=60?'All done. Take it slow, bebeh.':(s%10<4?'Breathe in slowly…':'Breathe out slowly…')+`\n${60-s} seconds`;if(s++>=60)clearInterval(timer)};langkah();timer=setInterval(langkah,1000)};
+const sp=LAGU.match(/spotify\.com\/(?:intl-\w+\/)?track\/(\w+)/);
+let pemutar;
+$('putar').onclick=()=>pemutar?pemutar.togglePlay():kotak(sp?'The song is still loading. Try again in a moment.':'No song added yet.');
+if(sp){
+  window.onSpotifyIframeApiReady=api=>api.createController($('wadah'),{uri:'spotify:track:'+sp[1]},c=>{
+    pemutar=c;
+    c.addListener('playback_update',e=>{const jalan=!e.data.isPaused;$('lagu').classList.toggle('main',jalan);$('putar').setAttribute('aria-label',jalan?'Pause':'Play');$('putar').querySelector('path').setAttribute('d',jalan?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z')});
+  });
+  document.body.append(Object.assign(document.createElement('script'),{src:'https://open.spotify.com/embed/iframe-api/v1'}));
+}
+segar();
+const latar=$('latar'),langit=$('langit');
+new ResizeObserver(()=>{const n=Math.ceil(document.body.offsetHeight/innerHeight);while(latar.children.length<n){const s=langit.cloneNode(true);s.removeAttribute('id');latar.append(s)}}).observe(document.body);
+</script></body></html>
