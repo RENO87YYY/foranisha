@@ -1,5 +1,5 @@
 // Ganti lagu: ubah tiga baris ini. Link harus link lagu Spotify.
-const LINK_LAGU = "";
+const LINK_LAGU = "https://open.spotify.com/track/7CB8epyUjN9ZbVHTU712ti?si=fa067ad944ef4f85";
 const JUDUL_LAGU = "keepyousafe";
 const PENYANYI = "Yahya";
 
